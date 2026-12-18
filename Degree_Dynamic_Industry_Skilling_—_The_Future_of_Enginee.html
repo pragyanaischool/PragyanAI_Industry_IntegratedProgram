@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Degree + Dynamic Industry Skilling — The Future of Engineering Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-wash: #e8f0f2;
+      --tertiary: #785008;
+      --tertiary-wash: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-wash: #fbeae8;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-wash: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 30ch;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 66ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.08;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Navigation strip */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-jump .index-num {
+      color: var(--secondary);
+    }
+
+    /* Adaptive grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-sidebar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tags & badges */
+    .tag {
+      display: inline-block;
+      background: var(--tertiary-wash);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag--positive {
+      background: var(--positive-wash);
+      color: var(--positive);
+    }
+    .tag--secondary {
+      background: var(--secondary-wash);
+      color: var(--secondary);
+    }
+    .tag--error {
+      background: var(--error-wash);
+      color: var(--error);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active,
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Vertical selector list */
+    .selector-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .selector-item {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .selector-item:hover {
+      background: var(--surface-container);
+    }
+    .selector-item[aria-selected="true"] {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .selector-item-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .selector-item-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Lists & pills */
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .indexed-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      align-items: baseline;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+    }
+    .indexed-row:last-child {
+      border-bottom: none;
+    }
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .topic-chip {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    /* Chart container */
+    .chart-shell {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    /* Quote / thesis strip */
+    .editorial-quote {
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      background: var(--surface-container-low);
+    }
+    .editorial-quote p {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Checklist items */
+    .audit-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .audit-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .audit-item:hover {
+      background: var(--surface-container);
+    }
+    .audit-item.is-checked {
+      background: var(--positive-wash);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .audit-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Meter bar */
+    .score-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .score-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Year stepper */
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .year-tab {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .year-tab:hover {
+      background: var(--surface-container);
+    }
+    .year-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -4px 0 var(--primary-container);
+    }
+    .year-tab[aria-selected="true"] .index-num {
+      color: var(--primary-container);
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.dossier-details[open] summary {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .c-split {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Responsive mobile rules */
+    @media (max-width: 820px) {
+      .split-asymmetric,
+      .split-balanced,
+      .split-sidebar {
+        grid-template-columns: 1fr;
+      }
+      .year-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .year-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- OPENING DOSSIER -->
+    <header aria-label="Briefing Header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing</span>
+          <span class="dossier-meta">Engineering Education Model · 2027–2031 Outlook</span>
+        </div>
+        <span class="dossier-meta">Degree + Dynamic Industry Skilling</span>
+      </div>
+
+      <h1 class="hero-title">The Four-Year Syllabus Is Too Slow for an AI-First Industry</h1>
+      <p class="standfirst">
+        A university degree supplies engineering fundamentals, theory, and formal qualification. Yet a syllabus locked in 2027 cannot prepare a 2031 graduate on its own—unless colleges partner with dynamic industry skilling ecosystems starting in First Year.
+      </p>
+
+      <nav class="briefing-nav" aria-label="Briefing Sections">
+        <a class="nav-jump" href="#sec-velocity"><span class="index-num">01</span> Curriculum Velocity</a>
+        <a class="nav-jump" href="#sec-depth"><span class="index-num">02</span> Hours &amp; Lab Volume</a>
+        <a class="nav-jump" href="#sec-pathways"><span class="index-num">03</span> Pace &amp; 5 Pathways</a>
+        <a class="nav-jump" href="#sec-accountability"><span class="index-num">04</span> Accountability &amp; Calendar</a>
+        <a class="nav-jump" href="#sec-roadmap"><span class="index-num">05</span> Four-Year Roadmap</a>
+        <a class="nav-jump" href="#sec-audit"><span class="index-num">06</span> Partner Matrix &amp; Audit</a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE METRICS -->
+    <section aria-label="Key Structural Contrasts">
+      <div class="card-grid">
+        <article class="figure-card figure-card--compact">
+          <span class="index-num">01 · UPDATE CADENCE</span>
+          <div class="figure-value">6 Months</div>
+          <p class="muted-note">PragyanAI curriculum rewrite cycle across 4 consecutive cohorts since 2024—compared to multi-year university syllabus approvals.</p>
+        </article>
+        <article class="figure-card figure-card--compact">
+          <span class="index-num">02 · LEARNING HOURS</span>
+          <div class="figure-value">48 hrs vs. Mastery</div>
+          <p class="muted-note">Traditional subjects stop at 40–48 allocated hours; industry skilling continues until independent application (100+ hrs where needed).</p>
+        </article>
+        <article class="figure-card figure-card--compact">
+          <span class="index-num">03 · PRACTICAL EXPOSURE</span>
+          <div class="figure-value">200–500 Tasks</div>
+          <p class="muted-note">Structured exercises, datasets, research gaps, and deployed projects—versus 10–20 standard semester lab records.</p>
+        </article>
+        <article class="figure-card figure-card--compact">
+          <span class="index-num">04 · START TIMING</span>
+          <div class="figure-value">First Year</div>
+          <p class="muted-note">Building engineers from Year 1 instead of compressing fundamentals, projects, and interview prep into Final Year.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROLOGUE: THE 4 PILLARS & 2027-2031 COMPRESSION -->
+    <section class="split-asymmetric reveal" aria-label="Thesis Context">
+      <div>
+        <h2 class="section-title">What Every Future Engineer Needs Beyond a Degree</h2>
+        <p class="standfirst">Academic education and industry skilling serve complementary—not competing—objectives.</p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          Companies that were not AI-native four years ago operate as AI-first organizations today. Between ChatGPT's public release in November 2022 and the current wave of autonomous workflows, Generative AI rapidly evolved into multimodal systems, coding assistants, and multi-agent architectures. A student entering engineering in August 2027 will graduate in 2031 into a job landscape that does not yet exist.
+        </p>
+        <p class="prose">
+          Universities remain essential for theoretical foundations, academic discipline, and formal degrees. But preparing engineers to survive, compete, and lead requires four distinct pillars working together from Year 1:
+        </p>
+
+        <ul class="clean-list" style="margin-top: var(--space-md);">
+          <li class="indexed-row">
+            <span class="index-num">01</span>
+            <div><strong>Academic Education</strong> — Ensures students master core computer science, mathematics, and engineering fundamentals.</div>
+          </li>
+          <li class="indexed-row">
+            <span class="index-num">02</span>
+            <div><strong>Industry Skilling</strong> — Trains students to apply those fundamentals using current tools to solve real industry problems.</div>
+          </li>
+          <li class="indexed-row">
+            <span class="index-num">03</span>
+            <div><strong>Research &amp; Innovation</strong> — Enables students to read papers, identify gaps, and create capabilities that do not yet exist.</div>
+          </li>
+          <li class="indexed-row">
+            <span class="index-num">04</span>
+            <div><strong>Entrepreneurship</strong> — Equips graduates to validate user problems, build MVPs, and convert ideas into products and businesses.</div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="aside-box">
+        <span class="dossier-pill">2027 → 2031 Horizon</span>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">Why Waiting Is a Structural Risk</h3>
+        <p class="muted-note" style="margin-top: var(--space-sm);">
+          Four years is not a short wait in technology—it is an entire generation of change. By the time a 2027 entrant graduates in 2031:
+        </p>
+        <ul class="clean-list" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+          <li class="indexed-row"><span class="index-num">→</span><span>AI coding workflows will be substantially more autonomous.</span></li>
+          <li class="indexed-row"><span class="index-num">→</span><span>Agentic systems will underpin core business operations.</span></li>
+          <li class="indexed-row"><span class="index-num">→</span><span>AI will fuse with Cybersecurity, IoT, and industrial systems.</span></li>
+          <li class="indexed-row"><span class="index-num">→</span><span>Entirely new engineering job roles will displace legacy tasks.</span></li>
+        </ul>
+        <p class="muted-note" style="margin-top: var(--space-md); font-weight: 600; color: var(--on-surface);">
+          “Don’t prepare students for the technology they entered college with. Prepare them for the technology they will graduate into.”
+        </p>
+      </aside>
+    </section>
+
+    <!-- SECTION 01: DYNAMIC TECH VS FIXED CURRICULUM -->
+    <section id="sec-velocity" class="reveal" aria-labelledby="h-velocity">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Dynamic Technology vs. Fixed University Curriculum</span>
+        </div>
+        <span class="dossier-meta">Interactive Cohort Timeline</span>
+      </div>
+
+      <h2 id="h-velocity" class="section-title">Technology Shifts Every Six Months; Academic Approvals Take Years</h2>
+      <p class="standfirst">
+        University syllabi require council approvals, faculty preparation, and exam alignment to protect academic consistency. An industry skilling partner supplies the technological agility a college cannot rebuild every semester.
+      </p>
+
+      <div class="figure-card card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="split-sidebar c-split">
+          <div>
+            <span class="index-num">SELECT COHORT &amp; AI ERA (2024–2026+)</span>
+            <p class="muted-note" style="margin: var(--space-xs) 0 var(--space-md);">
+              Inspect how PragyanAI reshaped its curriculum across four consecutive six-month batches alongside the broader AI shift:
+            </p>
+            <div class="selector-stack" role="tablist" aria-label="Curriculum Evolution Stages">
+              <button type="button" class="selector-item" role="tab" aria-selected="true" data-batch="0" onclick="selectBatch(0)">
+                <span class="selector-item-sub">Phase 01 · Earlier Baseline → Batch 1</span>
+                <span class="selector-item-title">Advanced Deep Learning &amp; NLP</span>
+              </button>
+              <button type="button" class="selector-item" role="tab" aria-selected="false" data-batch="1" onclick="selectBatch(1)">
+                <span class="selector-item-sub">Phase 02 · 2022–2023 Shift → Batch 2</span>
+                <span class="selector-item-title">Generative AI &amp; LLM Applications</span>
+              </button>
+              <button type="button" class="selector-item" role="tab" aria-selected="false" data-batch="2" onclick="selectBatch(2)">
+                <span class="selector-item-sub">Phase 03 · 2024–2025 Shift → Batch 3</span>
+                <span class="selector-item-title">Agentic AI &amp; 10X Teaching Pedagogy</span>
+              </button>
+              <button type="button" class="selector-item" role="tab" aria-selected="false" data-batch="3" onclick="selectBatch(3)">
+                <span class="selector-item-sub">Phase 04 · 2026 Onwards → Batch 4</span>
+                <span class="selector-item-title">Multidisciplinary AI Engineering</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="batch-detail-panel" aria-live="polite" style="padding: var(--space-md); background: var(--surface-container); border-radius: var(--rounded-lg); border-top: var(--section-rule);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-quote">
+        <p>“The curriculum may have a version number. A student’s capability should never remain on an old version.”</p>
+      </div>
+    </section>
+
+    <!-- SECTION 02: FIXED HOURS VS FLEXIBLE LEARNING HOURS & LAB VOLUME -->
+    <section id="sec-depth" class="reveal" aria-labelledby="h-depth">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Fixed 48 Hours &amp; 10–20 Labs vs. Capability-Driven Depth</span>
+        </div>
+        <span class="dossier-meta">Interactive Subject Explorer</span>
+      </div>
+
+      <h2 id="h-depth" class="section-title">Why 48 Lecture Hours and 15 Lab Records Do Not Make an Engineer</h2>
+      <p class="standfirst">
+        AI coding assistants reduce routine boilerplate—which should raise, not lower, our ambition for what students design, debug, evaluate, and deploy.
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="btn-row" role="group" aria-label="Choose Subject Lens" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn is-active" id="lens-btn-python" aria-pressed="true" onclick="selectSubjectLens('python')">
+            01 · Python (5 Levels · 200+ Activities)
+          </button>
+          <button type="button" class="btn" id="lens-btn-ml" aria-pressed="false" onclick="selectSubjectLens('ml')">
+            02 · Machine Learning (200–500 Activities)
+          </button>
+          <button type="button" class="btn" id="lens-btn-genai" aria-pressed="false" onclick="selectSubjectLens('genai')">
+            03 · GenAI Stack &amp; 10–20 hr Micro-Modules
+          </button>
+        </div>
+
+        <div class="split-balanced">
+          <div>
+            <h3 id="lens-title" class="card-title">Python Programming: From 48-Hour Syntax to 5-Level Engineering</h3>
+            <p id="lens-summary" class="muted-note" style="margin-top: var(--space-xs);"></p>
+            <div class="chart-shell">
+              <canvas id="depth-chart" aria-label="Comparison chart of traditional academic exposure versus PragyanAI skilling depth"></canvas>
+            </div>
+          </div>
+
+          <div id="lens-breakdown" style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded-lg); border: var(--card-border);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <p class="prose" style="margin-top: var(--space-md);">
+        Don’t measure education by hours delivered; measure it by capabilities developed. If a core subject requires 100 hours of coding, debugging, and architecture to master, stopping at 48 hours leaves the student short of production readiness—while concise emerging topics like <strong>Quantum Computing fundamentals</strong>, <strong>Design Thinking</strong>, <strong>AI ethics</strong>, <strong>Product discovery</strong>, and <strong>IoT fundamentals</strong> work best as agile 10–20 hour modules.
+      </p>
+    </section>
+
+    <!-- SECTION 03: COMMON PACE VS HIGH INTENSITY & 5 PATHWAYS -->
+    <section id="sec-pathways" class="reveal" aria-labelledby="h-pathways">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Adaptive Pacing &amp; Dynamic Skilling Pathways</span>
+        </div>
+        <span class="dossier-meta">Learner Modes + 5 Specializations</span>
+      </div>
+
+      <h2 id="h-pathways" class="section-title">Foundation First, Intensity Next, and Five Specialized Pathways</h2>
+      <p class="standfirst">
+        Conventional classrooms must teach to a common pace—slowing down capable learners while leaving struggling coders without enough practice. Dynamic skilling adapts to the student, not just the academic calendar.
+      </p>
+
+      <!-- Adaptive Pace Toggle -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); border-bottom: var(--card-border); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">ADAPTIVE PACING SIMULATOR</span>
+            <h3 class="card-title">How Dynamic Skilling Responds to Different Learners</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Select Student Pace Profile">
+            <button type="button" class="btn is-active" id="pace-btn-fast" aria-pressed="true" onclick="selectPace('fast')">
+              Student A · Fast-Track Learner
+            </button>
+            <button type="button" class="btn" id="pace-btn-support" aria-pressed="false" onclick="selectPace('support')">
+              Student B · Needs Foundation Support
+            </button>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <div id="pace-profile-detail">
+            <!-- Populated by JS -->
+          </div>
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <span class="index-num">10-STEP INTENSITY PROGRESSION</span>
+            <h4 class="card-title" style="margin-top: var(--space-xs); font-size: 1.05rem;">From 5-Line Struggle to Patentable Innovation</h4>
+            <p class="muted-note" style="margin: var(--space-xs) 0 var(--space-sm);">
+              Supported by extended sessions, weekend coding, hackathons, mentoring, and recovery time:
+            </p>
+            <ol class="clean-list" style="font-size: 0.875rem;">
+              <li class="indexed-row"><span class="index-num">01–02</span><span>Independent Python programs → Complex problem-solving</span></li>
+              <li class="indexed-row"><span class="index-num">03–04</span><span>ML &amp; DL models → Generative AI applications</span></li>
+              <li class="indexed-row"><span class="index-num">05–06</span><span>Multi-AI integration → Complete software solutions</span></li>
+              <li class="indexed-row"><span class="index-num">07–08</span><span>Real client requirements → Technical research problems</span></li>
+              <li class="indexed-row"><span class="index-num">09–10</span><span>Technical research papers → Patentable innovations</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Specialized Pathways Explorer -->
+      <div class="figure-card card-wrapper" style="margin-top: var(--space-lg);">
+        <span class="index-num">FIVE ILLUSTRATIVE SPECIALIZATIONS</span>
+        <h3 class="card-title" style="margin-top: var(--space-xs);">One Degree, Multiple Career Journeys</h3>
+        <p class="muted-note" style="margin: var(--space-xs) 0 var(--space-md);">
+          Instead of forcing every third- and fourth-year student into identical electives regardless of interest, dynamic pathways match capability, curiosity, and market demand:
+        </p>
+
+        <div class="btn-row" role="tablist" aria-label="Five Learning Pathways" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn is-active" role="tab" aria-selected="true" data-pathway="0" onclick="selectPathway(0)">01 · AI &amp; ML</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" data-pathway="1" onclick="selectPathway(1)">02 · GenAI &amp; Agentic AI</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" data-pathway="2" onclick="selectPathway(2)">03 · AI &amp; Cybersecurity</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" data-pathway="3" onclick="selectPathway(3)">04 · AI, IoT &amp; Edge</button>
+          <button type="button" class="btn" role="tab" aria-selected="false" data-pathway="4" onclick="selectPathway(4)">05 · Product &amp; Startup</button>
+        </div>
+
+        <div id="pathway-detail" aria-live="polite" style="padding: var(--space-md); background: var(--surface-container); border-radius: var(--rounded-lg); border: var(--card-border);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ATTENDANCE VS ACCOUNTABILITY & STRUCTURED CALENDAR -->
+    <section id="sec-accountability" class="reveal" aria-labelledby="h-accountability">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Accountability-Based Skilling &amp; Annual Cadence</span>
+        </div>
+        <span class="dossier-meta">Portfolios Over Certificates</span>
+      </div>
+
+      <h2 id="h-accountability" class="section-title">Nobody Hires an Engineer for 80% Attendance—or 20 Isolated Workshops</h2>
+      <p class="standfirst">
+        A workshop is an event; skill development is a continuous process. Without weekly practice, milestones, and accountability between sessions, 200 workshops do not produce 200 units of capability.
+      </p>
+
+      <!-- Student A vs Student B Comparison -->
+      <div class="split-balanced" style="margin-top: var(--space-lg);">
+        <article class="figure-card" style="border-top: 3px solid var(--data-context);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="index-num">PROFILE A · TRADITIONAL</span>
+            <span class="tag">Attendance-Based</span>
+          </div>
+          <h3 class="card-title" style="margin-top: var(--space-sm);">Completed the Syllabus, Unproven in Delivery</h3>
+          <ul class="clean-list" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+            <li class="indexed-row"><span class="index-num">01</span><span>Attended all university lectures and kept 80%+ attendance</span></li>
+            <li class="indexed-row"><span class="index-num">02</span><span>Submitted standard laboratory record and cleared exams</span></li>
+            <li class="indexed-row"><span class="index-num">03</span><span>Collected certificates from occasional guest workshops</span></li>
+            <li class="indexed-row"><span class="index-num">04</span><span>Starts serious placement prep in Final Year with limited independent coding experience</span></li>
+          </ul>
+        </article>
+
+        <article class="figure-card" style="border-top: 3px solid var(--secondary);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="index-num">PROFILE B · INDUSTRY-INTEGRATED</span>
+            <span class="tag tag--positive">Accountability-Based</span>
+          </div>
+          <h3 class="card-title" style="margin-top: var(--space-sm);">Demonstrated Engineering Readiness</h3>
+          <ul class="clean-list" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+            <li class="indexed-row"><span class="index-num">01</span><span>Completed <strong>150 coding exercises</strong> beyond regular classes</span></li>
+            <li class="indexed-row"><span class="index-num">02</span><span>Built <strong>5 mini-projects</strong> and an API-based application</span></li>
+            <li class="indexed-row"><span class="index-num">03</span><span>Maintains active <strong>GitHub portfolio</strong> and documentation</span></li>
+            <li class="indexed-row"><span class="index-num">04</span><span>Can explain architecture, collaborate in teams, and debug independently under deadlines</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Structured Annual Calendar Table -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="card-title" style="margin-bottom: var(--space-xs);">The Structured Annual Skilling Calendar</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">
+          Replacing ad-hoc workshops during exam stress with fixed weekly slots jointly planned by college management and PragyanAI:
+        </p>
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Cadence</th>
+                <th>Structured Activity &amp; Outcome</th>
+                <th style="width: 30%;">Purpose in Ecosystem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-col"><strong>Every Week</strong></td>
+                <td>Technical classes, hands-on coding, assignments &amp; practical challenges</td>
+                <td>Continuous muscle memory and coding fluency</td>
+              </tr>
+              <tr>
+                <td class="num-col"><strong>Every Month</strong></td>
+                <td>Technical seminar, project milestone &amp; hackathon / innovation challenge</td>
+                <td>Communication, team delivery &amp; deadline accountability</td>
+              </tr>
+              <tr>
+                <td class="num-col"><strong>Every Semester</strong></td>
+                <td>Independent skill assessment &amp; formal project presentation</td>
+                <td>Gatekeeping readiness before advancing pathways</td>
+              </tr>
+              <tr>
+                <td class="num-col"><strong>Every Year</strong></td>
+                <td>Advanced industry-oriented project &amp; progressive portfolio review</td>
+                <td>Cumulative four-year transformation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="dossier-details" style="margin-top: var(--space-md);">
+        <summary>
+          <span>View all 10 PragyanAI Student Accountability Benchmarks</span>
+          <span class="index-num">EXPAND LIST</span>
+        </summary>
+        <div class="pill-wrap">
+          <span class="topic-chip">1. Assignment Completion</span>
+          <span class="topic-chip">2. Coding Proficiency</span>
+          <span class="topic-chip">3. Project Participation</span>
+          <span class="topic-chip">4. Technical Presentations</span>
+          <span class="topic-chip">5. Problem-Solving Ability</span>
+          <span class="topic-chip">6. GitHub &amp; Portfolio Contributions</span>
+          <span class="topic-chip">7. Team Collaboration</span>
+          <span class="topic-chip">8. Independent Implementation</span>
+          <span class="topic-chip">9. Project Documentation</span>
+          <span class="topic-chip">10. Demonstrable Technical Progress</span>
+        </div>
+        <p class="muted-note" style="margin-top: var(--space-sm);">
+          Students falling behind receive targeted support and revised schedules; consistent non-completion pauses eligibility for advanced projects or placement recommendations until gaps are closed.
+        </p>
+      </details>
+    </section>
+
+    <!-- SECTION 05: FOUR-YEAR TRANSFORMATION ROADMAP -->
+    <section id="sec-roadmap" class="reveal" aria-labelledby="h-roadmap">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">First-Year Skilling vs. Final-Year Catch-Up</span>
+        </div>
+        <span class="dossier-meta">4-Year Architecture (2027–2031)</span>
+      </div>
+
+      <h2 id="h-roadmap" class="section-title">Four Years Should Build Four Levels of Engineering Transformation</h2>
+      <p class="standfirst">
+        Don’t reserve the final year for learning what belonged in the first three. Start building engineers in Year 1 so Year 4 is devoted to research, startups, internships, and creation.
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="year-grid" role="tablist" aria-label="Four-Year Engineering Progression">
+          <button type="button" class="year-tab" role="tab" aria-selected="true" data-year="0" onclick="selectYear(0)">
+            <span class="index-num">YEAR 01</span>
+            <div style="font-weight: 700; margin-top: var(--space-xs);">Foundations &amp; Mindset</div>
+          </button>
+          <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="1" onclick="selectYear(1)">
+            <span class="index-num">YEAR 02</span>
+            <div style="font-weight: 700; margin-top: var(--space-xs);">Core Technical Depth</div>
+          </button>
+          <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2" onclick="selectYear(2)">
+            <span class="index-num">YEAR 03</span>
+            <div style="font-weight: 700; margin-top: var(--space-xs);">Industry Capabilities</div>
+          </button>
+          <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="3" onclick="selectYear(3)">
+            <span class="index-num">YEAR 04</span>
+            <div style="font-weight: 700; margin-top: var(--space-xs);">Research &amp; Startups</div>
+          </button>
+        </div>
+
+        <div id="year-detail-panel" aria-live="polite" style="margin-top: var(--space-md); padding: var(--space-lg); background: var(--surface-container); border-radius: var(--rounded-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 9-Row Capability Transformation Table -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="card-title" style="margin-bottom: var(--space-xs);">PragyanAI’s Transformation Matrix: Capability Over Syllabus Completion</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">
+          An engineer is not someone who memorizes every tool, but someone who can learn a new technology to solve an unfamiliar problem:
+        </p>
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th style="width: 8%;">#</th>
+                <th style="width: 46%;">Initial Student Capability</th>
+                <th style="width: 46%;">Desired Engineering Progression</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num-col">01</td><td>Cannot independently write basic code</td><td><strong>Can solve programming problems</strong></td></tr>
+              <tr><td class="num-col">02</td><td>Can execute predefined programs</td><td><strong>Can design and implement solutions</strong></td></tr>
+              <tr><td class="num-col">03</td><td>Knows technology concepts</td><td><strong>Can apply technology to real problems</strong></td></tr>
+              <tr><td class="num-col">04</td><td>Can build small projects</td><td><strong>Can develop end-to-end applications</strong></td></tr>
+              <tr><td class="num-col">05</td><td>Can follow instructions</td><td><strong>Can independently identify problems</strong></td></tr>
+              <tr><td class="num-col">06</td><td>Can use existing AI tools</td><td><strong>Can build AI-powered solutions</strong></td></tr>
+              <tr><td class="num-col">07</td><td>Can complete academic projects</td><td><strong>Can work on industry-oriented projects</strong></td></tr>
+              <tr><td class="num-col">08</td><td>Can read technical material</td><td><strong>Can explore research questions</strong></td></tr>
+              <tr><td class="num-col">09</td><td>Has an idea</td><td><strong>Can develop and validate an MVP</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PARTNERSHIP MODEL & 10-POINT PARENT AUDIT -->
+    <section id="sec-audit" class="reveal" aria-labelledby="h-audit">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 06</span>
+          <span class="dossier-meta">College Partnership Matrix &amp; Parent Decision Audit</span>
+        </div>
+        <span class="dossier-meta">Interactive 10-Point Evaluator</span>
+      </div>
+
+      <h2 id="h-audit" class="section-title">Complementary Ecosystem: What the College Owns vs. What PragyanAI Delivers</h2>
+      <p class="standfirst">
+        Colleges do not need to independently build curriculum research teams, coding platforms, and emerging-tech labs from scratch. A structured partnership lets each institution focus on what it does best.
+      </p>
+
+      <!-- Partnership Matrix Table -->
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Academic Dimension</th>
+              <th style="width: 36%;">College Responsibility</th>
+              <th style="width: 36%;">PragyanAI Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>University curriculum</strong></td><td>Primary ownership</td><td>Complementary support</td></tr>
+            <tr><td><strong>Academic examinations</strong></td><td>Primary ownership</td><td>Technical preparation support</td></tr>
+            <tr><td><strong>Industry skilling</strong></td><td>Joint planning</td><td>Curriculum and delivery</td></tr>
+            <tr><td><strong>Emerging technologies</strong></td><td>Academic integration</td><td>Dynamic updates</td></tr>
+            <tr><td><strong>Coding assignments</strong></td><td>Academic exercises</td><td>Intensive practical challenges</td></tr>
+            <tr><td><strong>Projects</strong></td><td>Academic projects</td><td>Industry-oriented projects</td></tr>
+            <tr><td><strong>Hackathons</strong></td><td>Institutional coordination</td><td>Technical mentoring</td></tr>
+            <tr><td><strong>Research</strong></td><td>Faculty guidance</td><td>Technical and industry mentoring</td></tr>
+            <tr><td><strong>Placement preparation</strong></td><td>Career cell coordination</td><td>Skill assessments and preparation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive 10-Point Parent & College Audit -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); border-bottom: var(--card-border); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">PARENT &amp; MANAGEMENT ADMISSION AUDIT</span>
+            <h3 class="card-title">10 Questions to Ask Before Choosing an Engineering Seat</h3>
+            <p class="muted-note" style="margin-top: var(--space-xs);">
+              Invest in a four-year learning ecosystem, not merely a placement brochure or management quota seat.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applyAuditPreset('traditional')">Preset: Traditional College</button>
+            <button type="button" class="btn btn--primary" onclick="applyAuditPreset('integrated')">Preset: Industry-Integrated</button>
+            <button type="button" class="btn" onclick="applyAuditPreset('clear')">Reset</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div id="audit-list" class="audit-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <aside class="aside-box" style="border-radius: var(--rounded-lg); position: relative;">
+            <span class="index-num">ECOSYSTEM READINESS SCORE</span>
+            <div class="figure-value" id="audit-score-display">0 / 10</div>
+            <div class="score-track" aria-hidden="true">
+              <div class="score-fill" id="audit-score-bar"></div>
+            </div>
+            <p id="audit-verdict" style="font-weight: 600; margin: var(--space-sm) 0;"></p>
+            <p id="audit-guidance" class="muted-note"></p>
+
+            <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--card-border);">
+              <span class="index-num">CAPITAL &amp; TIER-1 PERSPECTIVE</span>
+              <p class="muted-note" style="margin-top: var(--space-xs);">
+                While reputed IIT, NIT, and IIIT campuses offer strong peer and research ecosystems, students everywhere must keep skilling continuously. For families considering high management-quota fees at a campus without structured skilling, choosing a recognised college with a serious Year-1 skilling partner can preserve capital for higher studies, startup seed funding, research, or certifications.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Calls to Action -->
+      <div class="card-grid" style="margin-top: var(--space-xl);">
+        <article class="figure-card">
+          <span class="index-num">01 · TO COLLEGE MANAGEMENT</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Don’t Wait for Syllabus Reform</h3>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            Deliver strong academic foundations while partnering with a specialized skilling institute from Year 1. Allocate fixed weekly hours, enforce practical outcomes, and build a research and startup culture.
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · TO PARENTS</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Look Beyond Brochure Salaries</h3>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            Ask who updates the technical curriculum every six months, how many projects your child will build from Year 1, and whether real-world problem-solving and research are integral.
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · TO ENGINEERING STUDENTS</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Own Your Four-Year Trajectory</h3>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            Code in Year 1, build projects in Year 2, specialize in Year 3, and research or launch MVPs in Year 4. Your CGPA may get you shortlisted; your independent capabilities decide what comes next.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CLOSING DOSSIER: LEADERSHIP & SOURCE FOOTER -->
+    <footer class="aside-box reveal" aria-label="Program Leadership and Source Note">
+      <div class="split-asymmetric">
+        <div>
+          <span class="dossier-pill">PragyanAI Model</span>
+          <h2 class="card-title" style="margin-top: var(--space-sm);">College + Industry Skilling Partner + Student Commitment</h2>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            PragyanAI’s vision is to develop technically strong, innovative, independent engineers across Data Science, Analytics, AI/ML, GenAI, Agentic AI, Cybersecurity, IoT, and Product Engineering—mentored to break down real requirements rather than memorize syntax.
+          </p>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            <strong>Program Contact:</strong> 9741007422
+          </p>
+        </div>
+        <div>
+          <span class="index-num">PROGRAM MENTOR &amp; LEADERSHIP</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Sateesh Ambesange — Founder &amp; CEO, PragyanAI</h3>
+          <p class="muted-note" style="margin-top: var(--space-xs);">
+            Over 25 years of industry experience across technology, engineering, and business—including associations with Intel, Samsung, Philips, and SanDisk—grounding PragyanAI’s training in real-world engineering standards.
+          </p>
+          <p class="muted-note" style="margin-top: var(--space-md); font-family: var(--font-label); font-size: 0.75rem;">
+            Source: PragyanAI Industry Integrated AI Engineering Program — “Degree + Dynamic Industry Skilling: The New Model of Engineering Education.”
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Data grounded strictly in the PragyanAI source document
+    const BATCH_DATA = [
+      {
+        badge: `Batch 1 · Baseline & Advanced Core`,
+        industryEra: `Earlier Years: Machine Learning, Deep Learning, NLP`,
+        title: `Batch 1: Advanced Deep Learning & Advanced NLP`,
+        summary: `Established deep engineering rigor with selected CSE and allied engineering students who already possessed basic programming foundations.`,
+        points: [
+          `Advanced neural network architectures and Deep Learning implementation`,
+          `Advanced Natural Language Processing (NLP) systems`,
+          `Complex ML and DL real-world applications`,
+          `Practical end-to-end projects and structured experimentation`
+        ],
+        shiftNote: `Proved that starting with programming fundamentals allows rapid depth into complex neural architectures.`
+      },
+      {
+        badge: `Batch 2 · 2022–2023 Paradigm Shift`,
+        industryEra: `2022–2023: Generative AI, LLMs & Prompt Engineering`,
+        title: `Batch 2: Generative AI & LLM Application Engineering`,
+        summary: `Following ChatGPT's November 2022 launch, the syllabus expanded dynamically to cover foundation models and intelligent application architecture.`,
+        points: [
+          `Generative AI fundamentals and Large Language Models (LLMs)`,
+          `Structured prompt engineering and context design`,
+          `LLM-based intelligent application development`,
+          `Rapid prototyping using emerging AI developer ecosystems`
+        ],
+        shiftNote: `Previous ML/DL foundations did not disappear—new GenAI layers expanded what engineers were expected to build.`
+      },
+      {
+        badge: `Batch 3 · 2024–2025 Paradigm Shift`,
+        industryEra: `2024–2025: RAG, Multimodal AI & AI Agents`,
+        title: `Batch 3: Agentic AI & 10X Teaching Pedagogy`,
+        summary: `Introduced a completely new cognitive dimension—moving students beyond writing code toward Product Manager thinking and autonomous workflows.`,
+        points: [
+          `Agentic AI architectures and multi-agent systems`,
+          `Critical thinking and Product Manager (PM) thinking`,
+          `Problem identification and end-to-end solution design`,
+          `Advanced assignments oriented around shipping real products`
+        ],
+        shiftNote: `Shifted expectations from "can you code a feature?" to "can you identify the right problem and orchestrate AI agents?"`
+      },
+      {
+        badge: `Batch 4 · 2026 Onwards`,
+        industryEra: `2026 Onwards: Agentic Systems, AI-Native & Multidisciplinary AI`,
+        title: `Batch 4: Multidisciplinary AI Engineering`,
+        summary: `Cross-domain integration where students architect solutions around live client briefs and startup product concepts.`,
+        points: [
+          `AI integrated with Cybersecurity, Quantum Computing, and IoT`,
+          `Design Thinking and production System Design`,
+          `Real client projects and advanced solution architecture`,
+          `Building solutions around real-world and startup product ideas`
+        ],
+        shiftNote: `Not merely extra chapters added to an old syllabus—the learning approach, complexity, and standards evolved every 6 months.`
+      }
+    ];
+
+    const LENS_DATA = {
+      python: {
+        title: `Python Programming: From 48-Hour Syntax to 5-Level Engineering`,
+        summary: `A 48-hour class covers variables, loops, and basic data structures—far short of industry Python engineering across 5 progressive levels (200+ activities plus team deployment).`,
+        chartLabels: [`Basic Concepts / Syntax`, `Problem Solving & OOP`, `APIs, DBs & Automation`, `Testing & Optimization`, `Product & GitHub Deploy`],
+        traditionalValues: [30, 12, 6, 0, 0],
+        pragyanValues: [50, 50, 50, 50, 25],
+        unitLabel: `Structured Exercises & Project Tasks`,
+        breakdownTitle: `5 Progressive Levels of Python Mastery`,
+        breakdownItems: [
+          { code: `LVL 01`, name: `Foundation (50 exercises)`, detail: `Variables, operators, conditional statements, loops, and functions.` },
+          { code: `LVL 02`, name: `Intermediate (50 assignments)`, detail: `Data structures, file handling, OOP, and exception handling.` },
+          { code: `LVL 03`, name: `Application Dev (50 activities)`, detail: `APIs, database connectivity, automation, and data processing.` },
+          { code: `LVL 04`, name: `Advanced Engineering (50 tasks)`, detail: `Testing, debugging, performance optimization, modular architecture.` },
+          { code: `LVL 05`, name: `Product Development (Projects)`, detail: `Multiple mini-projects, team GitHub collaboration, deployment, demos.` }
+        ]
+      },
+      ml: {
+        title: `Machine Learning: 10–20 Lab Records vs. 200–500 Engineering Activities`,
+        summary: `Executing 7–10 standard lab records (Linear Regression through SVM) does not teach a student to select datasets, optimize models, and deploy end-to-end applications.`,
+        chartLabels: [`Concept Drills`, `Coding & Features`, `Dataset Trials`, `Algorithm Comparison`, `Research & Projects`],
+        traditionalValues: [4, 4, 3, 3, 2],
+        pragyanValues: [100, 80, 60, 50, 40],
+        unitLabel: `Learning Activities & Experiments`,
+        breakdownTitle: `8 Machine Learning Activity Categories`,
+        breakdownItems: [
+          { code: `CAT 01`, name: `Concept Exercises`, detail: `100+ ML concepts and hands-on implementations.` },
+          { code: `CAT 02`, name: `Coding Assignments`, detail: `Data preprocessing, feature engineering, and model building.` },
+          { code: `CAT 03`, name: `Dataset & Algorithm Trials`, detail: `Multiple real-world datasets and comparative algorithm benchmarks.` },
+          { code: `CAT 04`, name: `Research & Mini-Projects`, detail: `Reading papers, identifying research gaps, domain-specific ML apps.` },
+          { code: `CAT 05`, name: `End-to-End & Presentations`, detail: `Deployed production solutions and defending technical decisions.` }
+        ]
+      },
+      genai: {
+        title: `Generative AI Production Stack & Agile 10–20 Hour Modules`,
+        summary: `Introductory GenAI takes only a few lectures—but production engineering spans 12 layers, while emerging topics thrive in focused 10–20 hour modules.`,
+        chartLabels: [`Core GenAI Concepts`, `RAG, Embeddings & Vector DBs`, `Agents & Tool Calling`, `Eval, Guardrails & Deploy`, `Agile Micro-Modules (hrs)`],
+        traditionalValues: [8, 2, 0, 0, 0],
+        pragyanValues: [20, 30, 28, 24, 20],
+        unitLabel: `Dedicated Learning Hours`,
+        breakdownTitle: `12 GenAI Stack Layers + Emerging Modules`,
+        breakdownItems: [
+          { code: `LAYER A`, name: `Architecture & Retrieval`, detail: `LLM architecture, tokenization, embeddings, vector databases, RAG.` },
+          { code: `LAYER B`, name: `Agency & Control`, detail: `Prompt engineering, function calling, and agentic workflows.` },
+          { code: `LAYER C`, name: `Production Operations`, detail: `Evaluation, guardrails, cloud deployment, and monitoring.` },
+          { code: `MICRO`, name: `10–20 Hr Emerging Modules`, detail: `Quantum Computing fundamentals, Design Thinking, AI ethics, Product discovery, Technical communication, IoT fundamentals.` }
+        ]
+      }
+    };
+
+    const PACE_DATA = {
+      fast: {
+        badge: `Accelerated Pathway · Student A`,
+        title: `Student A: Rapid Mastery of Python, ML & Deep Learning`,
+        description: `In a conventional classroom, capable students wait while the class matches an average pace. In PragyanAI's dynamic environment, proven capability unlocks immediate depth rather than artificial ceilings.`,
+        actions: [
+          `Unlocks advanced engineering assignments and complex system architecture early`,
+          `Transitions directly into reading technical research papers and identifying gaps`,
+          `Joins real client requirement teams and intensive hackathon builds`,
+          `Explores patentable innovations and startup MVP validation ahead of graduation`
+        ],
+        quote: `“Don’t design the entire learning journey around the slowest learner. A capable student needs opportunities, not limitations.”`
+      },
+      support: {
+        badge: `Foundation-First Remediation · Student B`,
+        title: `Student B: Building Up from Basic Programming Struggles`,
+        description: `A student who initially struggles to write even a five-line Python program is not abandoned—nor pushed into advanced AI before fundamentals stick. Dynamic skilling slows down deliberately and rebuilds confidence.`,
+        actions: [
+          `Repeats core programming topics with simpler, concrete examples`,
+          `Increases guided coding practice, debugging exercises, and structured assignments`,
+          `Adjusts teaching approach with dedicated doubt-clearing and mentor feedback`,
+          `Reassesses readiness before advancing to ML, GenAI, or client projects`
+        ],
+        quote: `“The objective is not to make learning easier for everyone. It is to make every student capable of handling more complex challenges over time.”`
+      }
+    };
+
+    const PATHWAY_DATA = [
+      {
+        code: `PATHWAY 01`,
+        title: `AI & Machine Learning Engineering`,
+        focus: `For students drawn to statistical modeling, predictive systems, computer vision, and scalable MLOps pipelines.`,
+        modules: [`Advanced Python`, `Statistics & Mathematics`, `Machine Learning`, `Deep Learning`, `Computer Vision`, `Natural Language Processing`, `Model Deployment`, `MLOps`]
+      },
+      {
+        code: `PATHWAY 02`,
+        title: `Generative AI & Agentic AI Engineering`,
+        focus: `For builders specializing in foundation models, retrieval systems, autonomous tool use, and multi-agent orchestration.`,
+        modules: [`Large Language Models`, `Prompt Engineering`, `Retrieval-Augmented Generation (RAG)`, `Vector Databases`, `Agentic AI`, `Multi-Agent Systems`, `Tool Integration`, `AI Application Development`]
+      },
+      {
+        code: `PATHWAY 03`,
+        title: `AI & Cybersecurity`,
+        focus: `For engineers securing networks and AI systems through automated threat detection and responsible deployment.`,
+        modules: [`Cybersecurity Fundamentals`, `Network Security`, `Threat Detection`, `AI-Based Anomaly Detection`, `Security Automation`, `AI Security & Responsible Deployment`]
+      },
+      {
+        code: `PATHWAY 04`,
+        title: `AI, IoT & Edge Engineering`,
+        focus: `For hardware-software builders deploying optimized computer vision and intelligence onto edge devices.`,
+        modules: [`Sensors & Embedded Systems`, `IoT Architecture`, `Edge AI`, `Computer Vision`, `Model Optimization`, `Raspberry Pi & Edge Deployment`]
+      },
+      {
+        code: `PATHWAY 05`,
+        title: `Product Engineering & Startup Development`,
+        focus: `For entrepreneurial engineers turning validated user pain points into full-stack AI MVPs and viable ventures.`,
+        modules: [`Problem Discovery`, `Design Thinking`, `Product Management`, `System Design`, `Full-Stack Development`, `AI Integration`, `MVP Development`, `Customer Validation`]
+      }
+    ];
+
+    const YEAR_DATA = [
+      {
+        badge: `Year 01 · Strong Foundations`,
+        title: `Build Engineering Discipline & Core Programming Early`,
+        contrast: `Instead of waiting until Final Year to learn basic Python, Year-1 students establish version control, math intuition, and problem-solving habits immediately.`,
+        items: [`Programming fundamentals`, `Mathematics & statistics`, `Computer Science fundamentals`, `Structured problem-solving`, `Git and GitHub workflows`, `Technical communication`, `Basic AI awareness`, `Early mini-projects`]
+      },
+      {
+        badge: `Year 02 · Technical Depth`,
+        title: `Master Core CS Systems, Data & Applied Machine Learning`,
+        contrast: `While traditional peers only begin touching academic labs, Year-2 students connect core CS subjects directly to web APIs, databases, and ML models.`,
+        items: [`Data Structures & Algorithms`, `Database Management`, `Operating Systems`, `Computer Networks`, `Software Engineering`, `Machine Learning`, `Web & API development`, `Intermediate projects`]
+      },
+      {
+        badge: `Year 03 · Industry-Level Capabilities`,
+        title: `Specialize Across Deep Learning, Agents, Cloud & Real Client Briefs`,
+        contrast: `Instead of building their very first small app in the final semester, Year-3 students ship multi-component team products for real problem statements.`,
+        items: [`Deep Learning`, `Generative AI & Agentic AI`, `Cloud & DevOps`, `System Design`, `Cybersecurity`, `Advanced pathway specialization`, `Real client projects`, `Team-based product development`]
+      },
+      {
+        badge: `Year 04 · Research, Innovation & Startups`,
+        title: `Create New Knowledge, Patents & Validated MVPs`,
+        contrast: `Year 4 stops being a frantic catch-up sprint—it becomes a launchpad for publications, patent filings, startup validation, and high-signal internships.`,
+        items: [`Advanced research projects`, `Research paper publications`, `Patent exploration & filing`, `Startup MVP development`, `Industry internships`, `Customer & product validation`, `Advanced technical interviews`, `Placement & entrepreneurship prep`]
+      }
+    ];
+
+    const AUDIT_QUESTIONS = [
+      `Does the college have a structured industry skilling partner starting from First Year?`,
+      `Is the skilling programme continuous across all four years rather than sporadic?`,
+      `Is the technical curriculum updated regularly (every 6 months as AI evolves)?`,
+      `Are students completing hundreds of real coding assignments beyond lab records?`,
+      `Are progressive, hands-on projects compulsory every semester?`,
+      `Do students work directly with experienced industry mentors?`,
+      `Are there specialized advanced technology pathways based on student interest?`,
+      `Are students actively exposed to research papers, innovation, and entrepreneurship?`,
+      `Are practical engineering skills independently assessed beyond attendance?`,
+      `Can the college demonstrate previous students' live portfolios, projects, and outcomes?`
+    ];
+
+    let depthChartInstance = null;
+    let currentLens = 'python';
+    const auditState = new Array(AUDIT_QUESTIONS.length).fill(false);
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    function selectBatch(index) {
+      const data = BATCH_DATA[index];
+      const panel = document.getElementById('batch-detail-panel');
+      if (!data || !panel) return;
+
+      const tabs = document.querySelectorAll('[data-batch]');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+
+      const listHtml = data.points.map((pt, idx) => `
+        <li class="indexed-row">
+          <span class="index-num">0${idx + 1}</span>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-sm);">
+          <span class="dossier-pill">${data.badge}</span>
+          <span class="tag tag--secondary">${data.industryEra}</span>
+        </div>
+        <h3 class="card-title">${data.title}</h3>
+        <p class="muted-note" style="margin-top: var(--space-xs);">${data.summary}</p>
+        <ul class="clean-list" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+          ${listHtml}
+        </ul>
+        <p class="muted-note" style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--card-border); font-weight: 600; color: var(--secondary);">
+          Key Pedagogical Shift: ${data.shiftNote}
+        </p>
+      `;
+    }
+
+    function selectSubjectLens(key) {
+      const data = LENS_DATA[key];
+      if (!data) return;
+      currentLens = key;
+
+      ['python', 'ml', 'genai'].forEach((k) => {
+        const btn = document.getElementById(`lens-btn-${k}`);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+
+      const titleEl = document.getElementById('lens-title');
+      const summaryEl = document.getElementById('lens-summary');
+      const breakdownEl = document.getElementById('lens-breakdown');
+      if (titleEl) titleEl.textContent = data.title;
+      if (summaryEl) summaryEl.textContent = data.summary;
+
+      if (breakdownEl) {
+        const itemsHtml = data.breakdownItems.map((item) => `
+          <li class="indexed-row">
+            <span class="index-num">${item.code}</span>
+            <div>
+              <strong>${item.name}</strong>
+              <div class="muted-note" style="font-size: 0.875rem;">${item.detail}</div>
+            </div>
+          </li>
+        `).join('');
+
+        breakdownEl.innerHTML = `
+          <span class="index-num">STRUCTURE BREAKDOWN</span>
+          <h4 class="card-title" style="margin-top: var(--space-xs); font-size: 1.08rem;">${data.breakdownTitle}</h4>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+            ${itemsHtml}
+          </ul>
+        `;
+      }
+
+      renderDepthChart(data);
+    }
+
+    function renderDepthChart(data) {
+      const canvas = document.getElementById('depth-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cPrimary = getCssToken('--data-1');
+      const cContext = getCssToken('--data-context');
+      const cInk = getCssToken('--on-surface');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cGrid = getCssToken('--outline-variant');
+
+      if (depthChartInstance) {
+        depthChartInstance.destroy();
+      }
+
+      depthChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.chartLabels,
+          datasets: [
+            {
+              label: `Conventional Academic Scope`,
+              data: data.traditionalValues,
+              backgroundColor: cContext,
+              borderRadius: 2
+            },
+            {
+              label: `PragyanAI Capability Scope`,
+              data: data.pragyanValues,
+              backgroundColor: cPrimary,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: cInk,
+                boxWidth: 12,
+                font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `600` }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: ${context.parsed.x} (${data.unitLabel})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              },
+              title: {
+                display: true,
+                text: data.unitLabel,
+                color: cMuted,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function selectPace(mode) {
+      const data = PACE_DATA[mode];
+      const container = document.getElementById('pace-profile-detail');
+      if (!data || !container) return;
+
+      ['fast', 'support'].forEach((m) => {
+        const btn = document.getElementById(`pace-btn-${m}`);
+        if (btn) {
+          const active = m === mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+
+      const actionsHtml = data.actions.map((act, idx) => `
+        <li class="indexed-row">
+          <span class="index-num">0${idx + 1}</span>
+          <span>${act}</span>
+        </li>
+      `).join('');
+
+      container.innerHTML = `
+        <span class="tag ${mode === 'fast' ? 'tag--positive' : 'tag--secondary'}">${data.badge}</span>
+        <h4 class="card-title" style="margin-top: var(--space-sm);">${data.title}</h4>
+        <p class="muted-note" style="margin-top: var(--space-xs);">${data.description}</p>
+        <ul class="clean-list" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+          ${actionsHtml}
+        </ul>
+        <p class="muted-note" style="margin-top: var(--space-md); font-weight: 600; color: var(--on-surface);">
+          ${data.quote}
+        </p>
+      `;
+    }
+
+    function selectPathway(index) {
+      const data = PATHWAY_DATA[index];
+      const panel = document.getElementById('pathway-detail');
+      if (!data || !panel) return;
+
+      const tabs = document.querySelectorAll('[data-pathway]');
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const chipsHtml = data.modules.map((mod) => `<span class="topic-chip">${mod}</span>`).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm);">
+          <span class="index-num">${data.code}</span>
+          <span class="tag">Core Technical Stack (${data.modules.length} Modules)</span>
+        </div>
+        <h4 class="card-title" style="margin-top: var(--space-xs);">${data.title}</h4>
+        <p class="muted-note" style="margin: var(--space-xs) 0 var(--space-md);">${data.focus}</p>
+        <div class="pill-wrap">${chipsHtml}</div>
+      `;
+    }
+
+    function selectYear(index) {
+      const data = YEAR_DATA[index];
+      const panel = document.getElementById('year-detail-panel');
+      if (!data || !panel) return;
+
+      const tabs = document.querySelectorAll('[data-year]');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+
+      const chipsHtml = data.items.map((item) => `<span class="topic-chip">${item}</span>`).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span class="dossier-pill">${data.badge}</span>
+          <span class="tag tag--secondary">Annual Milestone</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">${data.title}</h3>
+        <p class="muted-note" style="margin: var(--space-xs) 0 var(--space-md);">${data.contrast}</p>
+        <div class="pill-wrap">${chipsHtml}</div>
+      `;
+    }
+
+    function renderAuditList() {
+      const container = document.getElementById('audit-list');
+      if (!container) return;
+
+      container.innerHTML = AUDIT_QUESTIONS.map((q, idx) => {
+        const checked = auditState[idx];
+        return `
+          <label class="audit-item ${checked ? 'is-checked' : ''}" for="audit-q-${idx}">
+            <input type="checkbox" class="audit-checkbox" id="audit-q-${idx}" ${checked ? 'checked' : ''} onchange="toggleAuditItem(${idx}, this.checked)">
+            <span><span class="index-num" style="margin-right: var(--space-xs);">${String(idx + 1).padStart(2, '0')}</span>${q}</span>
+          </label>
+        `;
+      }).join('');
+
+      updateAuditScore();
+    }
+
+    function toggleAuditItem(index, isChecked) {
+      auditState[index] = Boolean(isChecked);
+      renderAuditList();
+    }
+
+    function applyAuditPreset(preset) {
+      if (preset === 'traditional') {
+        for (let i = 0; i < auditState.length; i++) {
+          auditState[i] = false;
+        }
+      } else if (preset === 'integrated') {
+        for (let i = 0; i < auditState.length; i++) {
+          auditState[i] = true;
+        }
+      } else {
+        for (let i = 0; i < auditState.length; i++) {
+          auditState[i] = false;
+        }
+      }
+      renderAuditList();
+    }
+
+    function updateAuditScore() {
+      const score = auditState.filter(Boolean).length;
+      const scoreEl = document.getElementById('audit-score-display');
+      const barEl = document.getElementById('audit-score-bar');
+      const verdictEl = document.getElementById('audit-verdict');
+      const guidanceEl = document.getElementById('audit-guidance');
+
+      if (scoreEl) scoreEl.textContent = `${score} / 10`;
+      if (barEl) {
+        barEl.style.width = `${score * 10}%`;
+        if (score >= 8) {
+          barEl.style.backgroundColor = getCssToken('--positive');
+        } else if (score >= 4) {
+          barEl.style.backgroundColor = getCssToken('--data-2');
+        } else {
+          barEl.style.backgroundColor = getCssToken('--error');
+        }
+      }
+
+      if (verdictEl && guidanceEl) {
+        if (score === 0) {
+          verdictEl.textContent = `Academic-Only Risk (0/10 verified)`;
+          guidanceEl.textContent = `Check off criteria on the left—or test a preset above—to evaluate whether a college offers a structured four-year ecosystem or relies solely on exams and occasional workshops.`;
+        } else if (score <= 4) {
+          verdictEl.textContent = `Fragmented Exposure (${score}/10 verified)`;
+          guidanceEl.textContent = `Students at this campus may graduate with a valid degree and workshop certificates, but face steep final-year pressure to build real coding depth and portfolios.`;
+        } else if (score <= 7) {
+          verdictEl.textContent = `Developing Skilling Model (${score}/10 verified)`;
+          guidanceEl.textContent = `Strong partial foundations exist. Verify whether curriculum updates happen every 6 months and whether projects start systematically from First Year.`;
+        } else {
+          verdictEl.textContent = `Industry-Integrated Ecosystem (${score}/10 verified)`;
+          guidanceEl.textContent = `High alignment with the Degree + Dynamic Skilling model: continuous 4-year transformation, independent assessment, adaptive pathways, and verifiable portfolios.`;
+        }
+      }
+    }
+
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectBatch(0);
+      selectSubjectLens('python');
+      selectPace('fast');
+      selectPathway(0);
+      selectYear(0);
+      renderAuditList();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
